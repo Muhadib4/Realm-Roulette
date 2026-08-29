@@ -1,0 +1,17 @@
+name: Realm or feature proposal
+description: Suggest a mechanic, shared system, or interface improvement.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: concept
+    attributes:
+      label: Concept
+      description: What should change, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What would make this complete?

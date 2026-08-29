@@ -1,0 +1,7 @@
+"use client";
+
+import { Code2, Layers3, Music2, Sparkles } from "lucide-react";
+
+export function CreditsScreen({ onBack }: { onBack: () => void }) {
+  return <section className="credits-screen"><button className="back-button" onClick={onBack}>← MAIN MENU</button><div className="credits-mark"><Sparkles /></div><p>AN INDEPENDENT INTERACTIVE PROJECT</p><h1>REALM ROULETTE</h1><p className="credits-lead">Designed and developed as a personal full-stack software engineering portfolio project by Muhadiib.</p><div className="credit-grid"><article><Code2 /><h2>ENGINEERING</h2><p>Next.js, React, TypeScript, Zustand, Framer Motion, Web Audio, and a modular game runtime.</p></article><article><Layers3 /><h2>INSPIRATION</h2><p>Arcade systems, game launchers, dynamic HUD design, and the worlds listed in the Realm Archive.</p></article><article><Music2 /><h2>AUDIO POLICY</h2><p>Current interface cues are generated with the Web Audio API. No commercial game music or SFX is bundled.</p></article></div><div className="disclaimer"><strong>FAN-PROJECT DISCLAIMER</strong><p>Realm Roulette is an independent personal and educational portfolio project. It is not affiliated with, endorsed by, sponsored by, or officially connected to the developers or publishers of the referenced games. All trademarks and game names belong to their respective owners. This project does not redistribute copyrighted game assets.</p></div></section>;
+}
