@@ -4,7 +4,7 @@
 
 ### One spin. Twenty worlds. Endless runs.
 
-An interactive full-stack mini-game roulette built around modular game systems, dynamic Realm identities, persistent progression, synthesized audio cues, and replayable arcade mechanics.
+An interactive full-stack multiverse arcade built around modular game systems, cinematic Realm selection, layered procedural audio, persistent progression, and replayable arcade mechanics.
 
 [![Quality](https://github.com/Muhadib4/Realm-Roulette/actions/workflows/quality.yml/badge.svg)](https://github.com/Muhadib4/Realm-Roulette/actions/workflows/quality.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-16-050505?logo=nextdotjs)
@@ -21,47 +21,58 @@ Realm Roulette is a browser arcade hub where every run begins with a cinematic s
 
 The project is also a software-engineering experiment: it explores how game-like state, animation, audio, persistence, accessibility, and independent gameplay modules can coexist inside a modern React application without turning into one giant component.
 
-> **Development status:** the core platform and five Realms are playable. Fifteen additional Realm concepts are registered as planned modules.
+> **Development status:** the Realm Roulette 2.0 foundation and five substantially upgraded Realms are playable. Fifteen additional Realm concepts remain registered as planned modules and are not presented as playable.
 
 ## Features
 
 ### Roulette system
 
-- Cinematic randomized selection with skip support
+- Play Mode Select with Random Realm, Choose Realm, Quick Play, Favorites, and deterministic Daily Realm
+- Cinematic multi-stage selection: synchronization, high speed, deceleration, near miss, and Realm Lock
+- Standard, Wheel, Chaos, and Minimal presentation styles that never alter selection odds
 - Favorites-only pool when favorites exist
 - Per-Realm exclusion controls
 - Immediate-repeat prevention
-- Configurable roulette duration and reduced-motion path
+- Spin history, skip/reroll rules, configurable duration, and reduced-motion path
+
+### Choose Realm
+
+- Atmospheric keyboard/touch carousel for all currently playable Realms
+- Live personal best, best rank, play count, mastery, difficulty, mechanic, and controls
+- Favorite and roulette-exclusion actions
+- Direct launch without entering a randomized selection
 
 ### Mini-game runtime
 
-- Shared intro, playing, pause, result, replay, random-next, and exit lifecycle
+- Shared loading, unique intro, playing, focus-safe pause, Realm-specific result, replay, random-next, choose-next, and exit lifecycle
 - Independent mechanics and state for every playable Realm
 - Keyboard and touch controls
-- Score, objective, timer, win state, and personal best tracking
+- Difficulty-aware mechanics, score, rank, combo, objective, timer, win state, and personal best tracking
 - Clean reset when changing or replaying a game
+- Realm-level error recovery through the REALM SIGNAL LOST boundary
 
 ### Dynamic Realm identities
 
 The five playable modules do more than exchange colors. They change composition, control geometry, typography, HUD treatment, background language, feedback, and motion:
 
-- Ash-medieval telegraph arena for **Elden Ring**
-- Neon pursuit lanes for **Need for Speed Heat**
-- Nautical sonar and progressive fog for **DREDGE**
-- Pixel farm grid for **Stardew Valley**
-- Four-direction pixel arena for **Terraria**
+- Pattern-reading boss duel with stamina, dodge windows, parries, criticals, and rage phase for **Elden Ring**
+- Speed, braking, nitrous, HEAT, near misses, traffic, interceptors, and escape pressure for **Need for Speed Heat**
+- Boat navigation, fish signals, rarity timing, fuel, tension, fog, and limited cargo for **DREDGE**
+- Four-tool farm loop, crop growth, stamina, weather, harvest chains, and golden crops for **Stardew Valley**
+- Position-based movement, jumping, attacks, varied waves, drops, power-ups, and boss wave for **Terraria**
 
 ### Settings and accessibility
 
-- Master, music, SFX, ambience, and UI volume controls
-- Quality, bloom, screen shake, and vignette preferences
-- Round and roulette duration controls
-- Reduced motion, reduced flashing, high contrast, and large UI
+- Live Master, Music, SFX, Ambience, and UI audio buses
+- Quality, particles, weather, bloom, four-level screen shake, and vignette preferences
+- Realm difficulty, round timer, roulette duration/style, intro, repeat, focus-pause, and favorite-pool controls
+- Reduced motion, reduced flashing, high contrast, large UI, visual audio cue, and haptic preferences
 - Persistent device-local preferences
 
 ### Guest progression
 
-- Total runs, wins, score, win rate, recent history, and personal bests
+- Versioned v2 migration preserving existing local profiles
+- Total runs, wins, score, playtime, win rate, recent history, ranks, combos, personal bests, and Realm mastery
 - Favorite and excluded Realms
 - Lightweight achievement states
 - Local persistence through Zustand and `localStorage`
@@ -70,11 +81,11 @@ The five playable modules do more than exchange colors. They change composition,
 
 | Realm | Mini-game | Mechanic | Status |
 |---|---|---|---|
-| Elden Ring | Dodge the Boss | Escape telegraphed three-lane strikes | Playable |
-| Need for Speed Heat | Night Pursuit | Avoid roadblocks and build HEAT | Playable |
-| DREDGE | Night Fishing | Cast inside a moving catch window as fog grows | Playable |
-| Stardew Valley | Harvest Rush | Plant, water, grow, and harvest plots | Playable |
-| Terraria | Slime Survival | Defend four directions with timed strikes | Playable |
+| Elden Ring | Ashen Duel | Dodge, parry, attack, manage stamina, and break the rage phase | Playable |
+| Need for Speed Heat | Night Pursuit 2.0 | Steer, accelerate, brake, boost, near-miss traffic, and escape | Playable |
+| DREDGE | Fogbound Haul | Sail, search, fish, manage cargo, and survive the night | Playable |
+| Stardew Valley | Perfect Harvest | Till, plant, water, grow, harvest, and ship | Playable |
+| Terraria | Pixel Arena | Move, jump, attack, collect drops, and clear waves | Playable |
 | Genshin Impact | Element Reaction Rush | Combine elemental reactions | Planned |
 | Elden Ring Nightreign | Night Survival | Stay inside a shrinking safe zone | Planned |
 | Zenless Zone Zero | Perfect Dodge Rhythm | Time dodges to incoming cues | Planned |
@@ -111,7 +122,9 @@ Core systems:
 - **Game Runtime** — owns shared lifecycle, pause, restart, navigation, and results.
 - **Roulette Engine** — builds a valid pool and handles repeat prevention and selection.
 - **Theme System** — combines shared tokens with independent Realm layouts.
-- **Audio Engine** — synthesizes original interface cues with the Web Audio API.
+- **Audio Engine 2.0** — routes UI, SFX, ambience, and music through independent Web Audio buses; provides cooldowns, variation, Realm sound palettes, intensity control, focus muting, pause ducking, and graceful procedural fallbacks.
+- **Feedback System** — centralizes hit pulses, camera impulses, readable labels, and optional supported-device haptics.
+- **Scoring System** — calculates D–SSS ranks from Realm-owned thresholds and preserves best records.
 - **Statistics System** — records runs, wins, recent history, and high scores.
 - **Persistence Layer** — stores the guest profile and preferences locally.
 
@@ -244,9 +257,9 @@ Then:
 ## Game lifecycle
 
 ```text
-ROULETTE → INTRO → PLAYING ⇄ PAUSED → RESULT
-               ↑                    │
-               └────── REPLAY ──────┘
+PLAY MODE → ROULETTE / CHOOSE → LOADING → INTRO → PLAYING ⇄ PAUSED → UNIQUE RESULT
+                                          ↑                              │
+                                          └────────── RETRY ─────────────┘
 ```
 
 ## Performance
@@ -269,6 +282,11 @@ Planned: fully configurable key bindings and broader screen-reader gameplay desc
 ## Roadmap
 
 - [x] Cinematic launcher and first-run boot sequence
+- [x] Play Mode Select, Choose Realm, Quick Play, Favorites, and Daily Realm
+- [x] Roulette 2.0 presentation stages and style options
+- [x] Audio Engine 2.0 buses, procedural Realm layers, variation, and focus/pause behavior
+- [x] Centralized game feedback, unique result styles, D–SSS ranks, and Realm mastery
+- [x] Major gameplay upgrades for the five active Realms
 - [x] Central Game Registry with 20 Realm concepts
 - [x] Fair roulette with favorites, exclusions, and repeat guard
 - [x] Shared pause, restart, results, and progression runtime

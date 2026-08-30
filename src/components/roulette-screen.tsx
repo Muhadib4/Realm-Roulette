@@ -1,76 +1,116 @@
 "use client";
 
-import { FastForward, RefreshCw, Sparkles } from "lucide-react";
+import { FastForward, History, RefreshCw, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { playableGames } from "@/src/games/registry";
 import type { GameDefinition } from "@/src/games/types";
 import { audioEngine } from "@/src/systems/audio/audio-engine";
+import { emitGameFeedback } from "@/src/systems/effects/game-feedback";
+import { buildRealmPool, dailyRealm, shuffleBag, type RouletteMode } from "@/src/systems/roulette/selector";
 import { useRealmStore } from "@/src/stores/use-realm-store";
 
-interface RouletteScreenProps { onSelect: (game: GameDefinition) => void; onBack: () => void; }
+type SpinPhase = "initializing" | "high-speed" | "decelerating" | "near-miss" | "locked";
 
-export function RouletteScreen({ onSelect, onBack }: RouletteScreenProps) {
+interface RouletteScreenProps {
+  mode: RouletteMode;
+  onSelect: (game: GameDefinition) => void;
+  onBack: () => void;
+}
+
+export function RouletteScreen({ mode, onSelect, onBack }: RouletteScreenProps) {
   const settings = useRealmStore((state) => state.settings);
   const favorites = useRealmStore((state) => state.favorites);
   const excluded = useRealmStore((state) => state.excluded);
   const lastRealm = useRealmStore((state) => state.lastRealm);
+  const spinHistory = useRealmStore((state) => state.stats.spinHistory);
+  const recordSpin = useRealmStore((state) => state.recordSpin);
   const [visible, setVisible] = useState(playableGames[0]);
-  const [phase, setPhase] = useState<"spinning" | "locked">("spinning");
+  const [phase, setPhase] = useState<SpinPhase>("initializing");
   const [spinNonce, setSpinNonce] = useState(0);
+  const [progress, setProgress] = useState(0);
   const finished = useRef(false);
   const targetRef = useRef(playableGames[0]);
 
-  const pool = useMemo(() => {
-    let candidates = playableGames.filter((game) => !excluded.includes(game.slug));
-    if (settings.favoritesOnly && favorites.length) candidates = candidates.filter((game) => favorites.includes(game.slug));
-    if (!candidates.length) candidates = playableGames;
-    if (!settings.allowRepeats && candidates.length > 1) candidates = candidates.filter((game) => game.slug !== lastRealm);
-    return candidates.length ? candidates : playableGames;
-  }, [excluded, favorites, lastRealm, settings.allowRepeats, settings.favoritesOnly]);
+  const pool = useMemo(() => buildRealmPool(playableGames, {
+    favorites, excluded, lastRealm, allowRepeats: settings.allowRepeats, mode,
+  }), [excluded, favorites, lastRealm, mode, settings.allowRepeats]);
 
   const finish = useCallback(() => {
     if (finished.current) return;
     finished.current = true;
     const target = targetRef.current;
     setVisible(target);
+    setProgress(100);
     setPhase("locked");
-    audioEngine.play("success", settings);
-    window.setTimeout(() => onSelect(target), settings.reducedMotion ? 250 : 1050);
-  }, [onSelect, settings]);
+    recordSpin(target.slug);
+    audioEngine.play("realmLock", settings);
+    emitGameFeedback({ kind: "success", label: "REALM LOCK", intensity: 1 });
+    window.setTimeout(() => onSelect(target), settings.reducedMotion ? 300 : 1350);
+  }, [onSelect, recordSpin, settings]);
 
   useEffect(() => {
-    targetRef.current = pool[Math.floor(Math.random() * pool.length)];
-    const tick = window.setInterval(() => {
-      setVisible(playableGames[Math.floor(Math.random() * playableGames.length)]);
-      audioEngine.play("tick", settings);
-    }, settings.reducedMotion ? 160 : 82);
-    const stop = window.setTimeout(finish, settings.reducedMotion ? 700 : settings.rouletteDuration);
-    return () => { window.clearInterval(tick); window.clearTimeout(stop); };
-  }, [finish, pool, settings, spinNonce]);
+    finished.current = false;
+    const bag = shuffleBag(pool);
+    targetRef.current = mode === "daily" ? dailyRealm(pool) : bag[0];
+    const total = settings.reducedMotion ? 720 : settings.rouletteStyle === "Minimal" ? 1300 : settings.rouletteDuration;
+    const started = performance.now();
+    let timeout = 0;
+
+    const cycle = () => {
+      if (finished.current) return;
+      const elapsed = performance.now() - started;
+      const ratio = Math.min(1, elapsed / total);
+      setProgress(Math.round(ratio * 100));
+      if (ratio < .12) setPhase("initializing");
+      else if (ratio < .58) setPhase("high-speed");
+      else if (ratio < .84) setPhase("decelerating");
+      else setPhase("near-miss");
+      if (ratio >= 1) { finish(); return; }
+      const source = ratio > .82 ? bag : pool;
+      setVisible(source[Math.floor(Math.random() * source.length)] ?? pool[0]);
+      audioEngine.play(ratio > .64 ? "heavyTick" : "tick", settings, (ratio - .5) * -.06);
+      const delay = settings.reducedMotion ? 145 : 52 + Math.pow(ratio, 3) * 360;
+      timeout = window.setTimeout(cycle, delay);
+    };
+    timeout = window.setTimeout(cycle, settings.reducedMotion ? 120 : 260);
+    return () => window.clearTimeout(timeout);
+  }, [finish, mode, pool, settings, spinNonce]);
 
   const reroll = () => {
+    if (mode === "daily") return;
     finished.current = false;
-    setPhase("spinning");
+    setPhase("initializing");
+    setProgress(0);
     setSpinNonce((value) => value + 1);
   };
 
   return (
-    <section className={`roulette-screen ${phase}`}>
+    <section className={"roulette-screen roulette-" + phase + " style-" + settings.rouletteStyle.toLowerCase()}>
       <button className="back-button" onClick={onBack}>← ABORT SPIN</button>
-      <div className="roulette-header"><p>RANDOM GAME PROTOCOL</p><h1>{phase === "locked" ? "REALM LOCKED" : "SEARCHING THE MULTIVERSE"}</h1></div>
+      <div className="roulette-header">
+        <p>{mode === "daily" ? "DAILY PROTOCOL // UTC SEED LOCKED" : mode === "favorites" ? "FAVORITE SIGNAL POOL" : "RANDOM GAME PROTOCOL 2.0"}</p>
+        <h1>{phase === "locked" ? "REALM LOCKED" : phase === "initializing" ? "SYNCHRONIZING POOL" : phase === "near-miss" ? "SIGNAL CONVERGING" : "SEARCHING THE MULTIVERSE"}</h1>
+        <div className="protocol-status"><span>POOL <b>{pool.length}</b></span><span>SEED <b>{mode === "daily" ? "DAILY" : "ENTROPY"}</b></span><span>REPEAT GUARD <b>{settings.allowRepeats ? "OFF" : "ON"}</b></span></div>
+      </div>
       <div className="roulette-window">
+        <div className="roulette-speed-lines" aria-hidden="true" />
         <div className="roulette-line" />
-        <motion.div key={visible.slug} className="roulette-card" initial={{ y: 54, opacity: 0, filter: "blur(8px)" }} animate={{ y: 0, opacity: 1, filter: "blur(0px)" }} style={{ "--realm-accent": visible.accent } as React.CSSProperties}>
+        <motion.div key={visible.slug} className="roulette-card" initial={{ x: phase === "near-miss" ? 130 : 260, opacity: .15, filter: "blur(9px)" }} animate={{ x: 0, opacity: 1, filter: "blur(0px)" }} transition={{ duration: phase === "decelerating" || phase === "near-miss" ? .24 : .07 }} style={{ "--realm-accent": visible.accent } as React.CSSProperties}>
           <span>{String(playableGames.indexOf(visible) + 1).padStart(2, "0")} / {String(playableGames.length).padStart(2, "0")}</span>
           <Sparkles size={42} />
           <h2>{visible.realm}</h2>
           <p>{visible.miniGame}</p>
           <small>{visible.mechanic}</small>
+          {phase === "locked" && <div className="lock-meta"><b>{visible.genre}</b><b>{visible.difficulty}</b><b>{visible.controls[0]}</b></div>}
         </motion.div>
       </div>
-      <div className="roulette-actions"><button onClick={finish}><FastForward /> SKIP</button><button onClick={reroll}><RefreshCw /> REROLL</button></div>
-      <p className="roulette-pool">POOL: {pool.length} PLAYABLE REALMS · REPEAT GUARD {settings.allowRepeats ? "OFF" : "ON"}</p>
+      <div className="spin-progress"><i style={{ width: progress + "%" }} /></div>
+      <div className="roulette-actions">
+        <button onClick={finish} disabled={phase === "locked"}><FastForward /> SKIP</button>
+        <button onClick={reroll} disabled={mode === "daily" || phase !== "locked"}><RefreshCw /> REROLL</button>
+      </div>
+      <div className="roulette-history"><History /> LAST SIGNALS {spinHistory.length ? spinHistory.map((slug) => playableGames.find((game) => game.slug === slug)?.realm).filter(Boolean).join(" · ") : "NONE"}</div>
     </section>
   );
 }

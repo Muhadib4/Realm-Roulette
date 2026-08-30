@@ -1,9 +1,11 @@
 # Game Lifecycle
 
 ```text
-ROULETTE → INTRO → PLAYING ⇄ PAUSED → RESULT
-               ↑                    │
-               └────── REPLAY ──────┘
+PLAY MODE → ROULETTE / CHOOSE → LOADING → INTRO → PLAYING ⇄ PAUSED → RESULT
+                                          ↑                              │
+                                          └────────── REPLAY ────────────┘
 ```
 
-Each mini-game receives a duration, pause flag, and completion callback. It returns a score, win state, and short result detail. This contract keeps statistics, settings, and navigation independent from game logic.
+Each mini-game receives a duration, pause flag, selected difficulty, completion callback, and centralized feedback callback. It returns normalized score, win state, detail, combo, duration, rank, and compact Realm-specific stats.
+
+The runtime owns asset-ready presentation, intro skipping, focus-loss pause, audio ducking, restart, navigation, D–SSS rank calculation, result recording, and the REALM SIGNAL LOST error boundary. Mini-games remain responsible for their own controls, game loop, objectives, and cleanup.

@@ -16,3 +16,15 @@ test("provides accessibility and motion preferences", async () => {
   assert.match(store, /highContrast/);
   assert.match(css, /prefers-reduced-motion/);
 });
+
+test("ships the 2.0 play flow, audio buses, feedback layer, and save migration", async () => {
+  const app = await readFile(new URL("../src/components/realm-app.tsx", import.meta.url), "utf8");
+  const audio = await readFile(new URL("../src/systems/audio/audio-engine.ts", import.meta.url), "utf8");
+  const store = await readFile(new URL("../src/stores/use-realm-store.ts", import.meta.url), "utf8");
+  assert.match(app, /PlayModeScreen/);
+  assert.match(app, /ChooseRealmScreen/);
+  assert.match(app, /GameFeedbackLayer/);
+  for (const bus of ["music", "sfx", "ambience", "ui"]) assert.match(audio, new RegExp(bus));
+  assert.match(store, /version: 2/);
+  assert.match(store, /recentGames.*slice\(0, 12\)/s);
+});
