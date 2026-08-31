@@ -23,6 +23,7 @@ export interface GameResult {
 }
 
 export interface MiniGameProps {
+  gameSlug?: string;
   duration: number;
   paused: boolean;
   difficulty: Difficulty;

@@ -31,6 +31,7 @@ export function RouletteScreen({ mode, onSelect, onBack }: RouletteScreenProps) 
   const [progress, setProgress] = useState(0);
   const finished = useRef(false);
   const targetRef = useRef(playableGames[0]);
+  const reelRef = useRef<GameDefinition[]>([]);
 
   const pool = useMemo(() => buildRealmPool(playableGames, {
     favorites, excluded, lastRealm, allowRepeats: settings.allowRepeats, mode,
@@ -53,6 +54,9 @@ export function RouletteScreen({ mode, onSelect, onBack }: RouletteScreenProps) 
     finished.current = false;
     const bag = shuffleBag(pool);
     targetRef.current = mode === "daily" ? dailyRealm(pool) : bag[0];
+    const target = targetRef.current;
+    const filler = shuffleBag(pool.filter((game) => game.slug !== target.slug));
+    reelRef.current = [...bag.slice(0, Math.max(2, Math.min(bag.length, 6))), ...filler.slice(0, 5), target];
     const total = settings.reducedMotion ? 720 : settings.rouletteStyle === "Minimal" ? 1300 : settings.rouletteDuration;
     const started = performance.now();
     let timeout = 0;
@@ -67,8 +71,9 @@ export function RouletteScreen({ mode, onSelect, onBack }: RouletteScreenProps) 
       else if (ratio < .84) setPhase("decelerating");
       else setPhase("near-miss");
       if (ratio >= 1) { finish(); return; }
-      const source = ratio > .82 ? bag : pool;
-      setVisible(source[Math.floor(Math.random() * source.length)] ?? pool[0]);
+      const reel = reelRef.current.length ? reelRef.current : [targetRef.current];
+      const reelIndex = Math.min(reel.length - 1, Math.floor(ratio * reel.length));
+      setVisible(reel[reelIndex] ?? targetRef.current);
       audioEngine.play(ratio > .64 ? "heavyTick" : "tick", settings, (ratio - .5) * -.06);
       const delay = settings.reducedMotion ? 145 : 52 + Math.pow(ratio, 3) * 360;
       timeout = window.setTimeout(cycle, delay);
@@ -93,8 +98,8 @@ export function RouletteScreen({ mode, onSelect, onBack }: RouletteScreenProps) 
         <h1>{phase === "locked" ? "REALM LOCKED" : phase === "initializing" ? "SYNCHRONIZING POOL" : phase === "near-miss" ? "SIGNAL CONVERGING" : "SEARCHING THE MULTIVERSE"}</h1>
         <div className="protocol-status"><span>POOL <b>{pool.length}</b></span><span>SEED <b>{mode === "daily" ? "DAILY" : "ENTROPY"}</b></span><span>REPEAT GUARD <b>{settings.allowRepeats ? "OFF" : "ON"}</b></span></div>
       </div>
-      <div className="roulette-window">
-        <div className="roulette-speed-lines" aria-hidden="true" />
+      <div className="roulette-window" aria-live="polite">
+        <div className="roulette-speed-lines" aria-hidden="true" /><div className="roulette-particle-field" aria-hidden="true" />
         <div className="roulette-line" />
         <motion.div key={visible.slug} className="roulette-card" initial={{ x: phase === "near-miss" ? 130 : 260, opacity: .15, filter: "blur(9px)" }} animate={{ x: 0, opacity: 1, filter: "blur(0px)" }} transition={{ duration: phase === "decelerating" || phase === "near-miss" ? .24 : .07 }} style={{ "--realm-accent": visible.accent } as React.CSSProperties}>
           <span>{String(playableGames.indexOf(visible) + 1).padStart(2, "0")} / {String(playableGames.length).padStart(2, "0")}</span>
