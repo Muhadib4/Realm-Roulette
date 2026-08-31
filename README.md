@@ -2,336 +2,276 @@
 
 # Realm Roulette
 
-### One spin. Twenty worlds. Endless runs.
+### One spin. Twenty playable worlds. Endless runs.
 
-An interactive full-stack multiverse arcade built around modular game systems, cinematic Realm selection, layered procedural audio, persistent progression, and replayable arcade mechanics.
+A browser arcade hub that randomly selects one of 20 mini-games, each inspired by a different game universe.
 
 [![Quality](https://github.com/Muhadib4/Realm-Roulette/actions/workflows/quality.yml/badge.svg)](https://github.com/Muhadib4/Realm-Roulette/actions/workflows/quality.yml)
+![Playable Realms](https://img.shields.io/badge/Playable_Realms-20%2F20-22c55e)
 ![Next.js](https://img.shields.io/badge/Next.js-16-050505?logo=nextdotjs)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 
 </div>
 
 ![Realm Roulette banner](./docs/assets/realm-roulette-banner.svg)
 
-## Overview
+## What is Realm Roulette?
 
-Realm Roulette is a browser arcade hub where every run begins with a cinematic selection protocol. The roulette chooses one mini-game from the playable pool, prevents immediate repeats by default, and transitions into a Realm with its own mechanic, layout, typography, HUD, controls, effects, and result flow.
+Realm Roulette is an interactive mini-game collection. You can let the roulette select a random Realm, choose one directly, start a quick run, play from your favorites, or try the deterministic Daily Realm.
 
-The project is also a software-engineering experiment: it explores how game-like state, animation, audio, persistence, accessibility, and independent gameplay modules can coexist inside a modern React application without turning into one giant component.
+Every playable Realm includes:
 
-> **Development status:** the Realm Roulette 2.0 foundation and five substantially upgraded Realms are playable. Fifteen additional Realm concepts remain registered as planned modules and are not presented as playable.
+- Controls for keyboard and touch devices
+- A clear objective and active gameplay
+- Score or progress tracking
+- A timer and completion state
+- Pause, restart, and result screens
+- Visual feedback and procedural audio cues
+- Saved personal bests and statistics
 
-## Features
+> **Current status: all 20 registered Realms are playable.** Five flagship Realms use dedicated game modules with deeper mechanics. The other fifteen use the shared Expansion Game system with Realm-specific rules, controls, presentation, and objectives.
 
-### Roulette system
+These are small original mini-games inspired by the listed universes, not recreations of the commercial games.
 
-- Play Mode Select with Random Realm, Choose Realm, Quick Play, Favorites, and deterministic Daily Realm
-- Cinematic multi-stage selection: synchronization, high speed, deceleration, near miss, and Realm Lock
-- Standard, Wheel, Chaos, and Minimal presentation styles that never alter selection odds
-- Favorites-only pool when favorites exist
-- Per-Realm exclusion controls
-- Immediate-repeat prevention
-- Spin history, skip/reroll rules, configurable duration, and reduced-motion path
+## Project status
 
-### Choose Realm
+| Item | Status |
+|---|---|
+| Registered Realms | **20** |
+| Playable Realms | **20 / 20** |
+| Dedicated flagship modules | **5** |
+| Shared expansion modules | **15** |
+| Planned-only entries | **0** |
+| Save system | Browser local storage |
+| Keyboard and touch support | Available |
 
-- Atmospheric keyboard/touch carousel for all currently playable Realms
-- Live personal best, best rank, play count, mastery, difficulty, mechanic, and controls
-- Favorite and roulette-exclusion actions
-- Direct launch without entering a randomized selection
+## How to play
 
-### Mini-game runtime
+1. Open the main menu.
+2. Select **Play**.
+3. Choose a mode:
+   - **Random Realm** — spin the cinematic roulette.
+   - **Choose Realm** — select a game directly.
+   - **Quick Play** — immediately launch a playable Realm.
+   - **Favorites** — use only your favorite Realms.
+   - **Daily Realm** — play the Realm selected for the current date.
+4. Read the short control guide before the game starts.
+5. Finish the objective, view your rank, then replay or choose another Realm.
 
-- Shared loading, unique intro, playing, focus-safe pause, Realm-specific result, replay, random-next, choose-next, and exit lifecycle
-- Independent mechanics and state for every playable Realm
+## All playable Realms
+
+| # | Realm | Mini-game | Main mechanic | Implementation | Status |
+|---:|---|---|---|---|---|
+| 1 | Elden Ring | Ashen Duel | Read patterns, dodge, parry, and punish | Dedicated | ✅ Playable |
+| 2 | Need for Speed Heat | Night Pursuit 2.0 | Build speed, HEAT, near-miss chains, and escape | Dedicated | ✅ Playable |
+| 3 | DREDGE | Fogbound Haul | Sail, search, fish, store, and survive the night | Dedicated | ✅ Playable |
+| 4 | Stardew Valley | Perfect Harvest | Till, plant, water, grow, harvest, and sell | Dedicated | ✅ Playable |
+| 5 | Terraria | Pixel Arena | Move, jump, strike, collect, and survive waves | Dedicated | ✅ Playable |
+| 6 | Genshin Impact | Element Reaction Rush | Combine elemental reactions | Expansion | ✅ Playable |
+| 7 | Elden Ring Nightreign | Night Survival | Stay inside the shrinking zone | Expansion | ✅ Playable |
+| 8 | Zenless Zone Zero | Perfect Dodge Rhythm | Time perfect dodges | Expansion | ✅ Playable |
+| 9 | ARK: Survival Evolved | Survival Gathering | Gather resources while avoiding danger | Expansion | ✅ Playable |
+| 10 | Thronefall | Micro Tower Defense | Defend a tiny kingdom | Expansion | ✅ Playable |
+| 11 | Kingdom Two Crowns | Protect the Crown | Build defenses before nightfall | Expansion | ✅ Playable |
+| 12 | Need for Speed Unbound | Stylized Drift | Chain corners for style | Expansion | ✅ Playable |
+| 13 | Clair Obscur: Expedition 33 | Timed Parry | Parry on the painted beat | Expansion | ✅ Playable |
+| 14 | Assassin's Creed Mirage | Stealth Timing | Cross the area unseen | Expansion | ✅ Playable |
+| 15 | Assassin's Creed Origins | Archery Challenge | Read distance and release | Expansion | ✅ Playable |
+| 16 | Assassin's Creed Odyssey | Naval Dodge | Dodge hazards at sea | Expansion | ✅ Playable |
+| 17 | Assassin's Creed Valhalla | Raid Timing | Attack or block on cue | Expansion | ✅ Playable |
+| 18 | Assassin's Creed IV: Black Flag | Cannon Battle | Fire at the correct broadside moment | Expansion | ✅ Playable |
+| 19 | Hollow Knight | Precision Jump | Cross a compact platform room | Expansion | ✅ Playable |
+| 20 | Hollow Knight: Silksong | Silk Ascension | Dash and grapple upward | Expansion | ✅ Playable |
+
+## Main features
+
+### Realm selection
+
+- Cinematic multi-stage roulette
+- Direct Realm selection carousel
+- Quick Play, Favorites, and Daily Realm
+- Repeat prevention and Realm exclusions
+- Standard, Wheel, Chaos, and Minimal roulette styles
+- Configurable roulette duration
+
+### Game runtime
+
+- Shared loading, intro, playing, pause, and result lifecycle
+- Difficulty options
+- D–SSS rank system
+- Combo, score, objective, timer, and personal-best tracking
+- Replay, choose-next, and random-next actions
+- Error recovery through the Realm Signal Lost screen
+
+### Progression
+
+- Total runs, wins, score, playtime, and win rate
+- Realm mastery and best rank
+- Recent run history
+- Favorites and excluded Realms
+- Local achievements
+- Versioned browser save migration
+
+### Audio, graphics, and accessibility
+
+- Separate Master, Music, SFX, Ambience, and UI volume controls
+- Procedural Realm audio without commercial game audio
+- Quality, particles, weather, bloom, screen shake, and vignette settings
+- Reduced motion and reduced flashing
+- High contrast and large UI
+- Visual audio cues and supported-device haptics
 - Keyboard and touch controls
-- Difficulty-aware mechanics, score, rank, combo, objective, timer, win state, and personal best tracking
-- Clean reset when changing or replaying a game
-- Realm-level error recovery through the REALM SIGNAL LOST boundary
-
-### Dynamic Realm identities
-
-The five playable modules do more than exchange colors. They change composition, control geometry, typography, HUD treatment, background language, feedback, and motion:
-
-- Pattern-reading boss duel with stamina, dodge windows, parries, criticals, and rage phase for **Elden Ring**
-- Speed, braking, nitrous, HEAT, near misses, traffic, interceptors, and escape pressure for **Need for Speed Heat**
-- Boat navigation, fish signals, rarity timing, fuel, tension, fog, and limited cargo for **DREDGE**
-- Four-tool farm loop, crop growth, stamina, weather, harvest chains, and golden crops for **Stardew Valley**
-- Position-based movement, jumping, attacks, varied waves, drops, power-ups, and boss wave for **Terraria**
-
-### Settings and accessibility
-
-- Live Master, Music, SFX, Ambience, and UI audio buses
-- Quality, particles, weather, bloom, four-level screen shake, and vignette preferences
-- Realm difficulty, round timer, roulette duration/style, intro, repeat, focus-pause, and favorite-pool controls
-- Reduced motion, reduced flashing, high contrast, large UI, visual audio cue, and haptic preferences
-- Persistent device-local preferences
-
-### Guest progression
-
-- Versioned v2 migration preserving existing local profiles
-- Total runs, wins, score, playtime, win rate, recent history, ranks, combos, personal bests, and Realm mastery
-- Favorite and excluded Realms
-- Lightweight achievement states
-- Local persistence through Zustand and `localStorage`
-
-## Playable Realms
-
-| Realm | Mini-game | Mechanic | Status |
-|---|---|---|---|
-| Elden Ring | Ashen Duel | Dodge, parry, attack, manage stamina, and break the rage phase | Playable |
-| Need for Speed Heat | Night Pursuit 2.0 | Steer, accelerate, brake, boost, near-miss traffic, and escape | Playable |
-| DREDGE | Fogbound Haul | Sail, search, fish, manage cargo, and survive the night | Playable |
-| Stardew Valley | Perfect Harvest | Till, plant, water, grow, harvest, and ship | Playable |
-| Terraria | Pixel Arena | Move, jump, attack, collect drops, and clear waves | Playable |
-| Genshin Impact | Element Reaction Rush | Combine elemental reactions | Planned |
-| Elden Ring Nightreign | Night Survival | Stay inside a shrinking safe zone | Planned |
-| Zenless Zone Zero | Perfect Dodge Rhythm | Time dodges to incoming cues | Planned |
-| ARK: Survival Evolved | Survival Gathering | Gather resources while avoiding threats | Planned |
-| Thronefall | Micro Tower Defense | Defend a tiny kingdom | Planned |
-| Kingdom Two Crowns | Protect the Crown | Build defenses before nightfall | Planned |
-| Need for Speed Unbound | Stylized Drift | Chain corners for style | Planned |
-| Clair Obscur: Expedition 33 | Timed Parry | Parry on the painted beat | Planned |
-| Assassin's Creed Mirage | Stealth Timing | Cross between cover unseen | Planned |
-| Assassin's Creed Origins | Archery Challenge | Read range and release | Planned |
-| Assassin's Creed Odyssey | Naval Dodge | Steer through incoming fire | Planned |
-| Assassin's Creed Valhalla | Raid Timing | Attack or block on cue | Planned |
-| Assassin's Creed IV: Black Flag | Cannon Battle | Time broadside volleys | Planned |
-| Hollow Knight | Precision Jump | Cross a compact platform room | Planned |
-| Hollow Knight: Silksong | Silk Ascension | Chain dashes and grapples | Planned |
-
-## Architecture
-
-```text
-Routes and UI screens
-        ↓
-Game Runtime and lifecycle
-        ↓
-Registry · Roulette · Audio · Settings
-        ↓
-Zustand guest profile
-        ↓
-Browser persistence
-```
-
-Core systems:
-
-- **Game Registry** — one authoritative list of all Realm metadata and playable components.
-- **Game Runtime** — owns shared lifecycle, pause, restart, navigation, and results.
-- **Roulette Engine** — builds a valid pool and handles repeat prevention and selection.
-- **Theme System** — combines shared tokens with independent Realm layouts.
-- **Audio Engine 2.0** — routes UI, SFX, ambience, and music through independent Web Audio buses; provides cooldowns, variation, Realm sound palettes, intensity control, focus muting, pause ducking, and graceful procedural fallbacks.
-- **Feedback System** — centralizes hit pulses, camera impulses, readable labels, and optional supported-device haptics.
-- **Scoring System** — calculates D–SSS ranks from Realm-owned thresholds and preserves best records.
-- **Statistics System** — records runs, wins, recent history, and high scores.
-- **Persistence Layer** — stores the guest profile and preferences locally.
-
-See [Architecture Overview](./docs/architecture/overview.md) and [Game Lifecycle](./docs/game-system/lifecycle.md).
-
-## Module contract
-
-Each playable Realm exports a React component implementing the shared `MiniGameProps` contract:
-
-```text
-src/games/elden-ring/
-└── index.tsx       # isolated mechanic and rendering
-
-src/games/
-├── registry.ts     # authoritative Realm registry
-└── types.ts        # runtime contracts
-```
-
-Adding a Realm does not require rewriting roulette selection, settings, statistics, pause, or the result flow.
-
-## Project structure
-
-```text
-realm-roulette/
-├── .github/                 # workflow and contribution templates
-├── app/                     # routes, metadata, API, and global styles
-│   ├── api/registry/
-│   ├── collection/
-│   ├── credits/
-│   ├── settings/
-│   └── statistics/
-├── components/ui/           # vendored accessible UI primitives
-├── docs/                    # architecture and system notes
-├── public/                  # original or licensed runtime assets
-├── scripts/                 # build helpers and Realm generator
-├── src/
-│   ├── components/          # launcher, roulette, runtime, views
-│   ├── games/               # independent mini-game modules
-│   ├── hooks/               # shared game hooks
-│   ├── stores/              # persisted client state
-│   └── systems/             # audio and future shared systems
-└── tests/                   # architecture and project checks
-```
 
 ## Tech stack
 
-| Layer | Technology |
+| Area | Technology |
 |---|---|
-| Application | Next.js 16 through Vinext, React 19, TypeScript |
-| Styling | Tailwind CSS 4, custom game-specific CSS |
-| Motion | Framer Motion, CSS motion with reduced-motion support |
-| State | Zustand persistence middleware |
-| UI primitives | Radix UI and vendored Shadcn components |
+| Application | Next.js 16 through Vinext |
+| Interface | React 19 and TypeScript |
+| Styling | Tailwind CSS 4 and custom Realm styles |
+| Animation | Framer Motion and CSS animation |
+| State | Zustand with local persistence |
+| Components | Radix UI and Shadcn primitives |
 | Audio | Web Audio API |
-| Validation-ready tooling | Zod, React Hook Form |
-| Tests | Node test runner and production build verification |
-| Deployment runtime | Cloudflare-compatible Vinext worker |
+| Testing | Node test runner, TypeScript, ESLint |
+| Deployment | Cloudflare-compatible Vinext worker |
 
-Database and authentication are not active in the current guest-mode build. The starter retains Drizzle/D1-compatible infrastructure for a later authenticated persistence phase.
+Authentication and server-side database persistence are not active in the current build. Player progress is stored locally in the browser.
 
-## Getting started
+## Run locally
 
 ### Requirements
 
-- Node.js `>=22.13.0`
+- Node.js 22.13 or newer
 - npm
+- Git
 
-```bash
+### Windows PowerShell
+
+~~~powershell
+git clone https://github.com/Muhadib4/Realm-Roulette.git
+cd "Realm-Roulette"
+npm install
+npm run dev
+~~~
+
+### Command Prompt
+
+~~~bat
 git clone https://github.com/Muhadib4/Realm-Roulette.git
 cd Realm-Roulette
 npm install
-```
-
-Copy the environment template:
-
-```bash
-cp .env.example .env
-```
-
-PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-No secrets are required for the current guest-mode build.
-
-### Run locally
-
-```bash
 npm run dev
-```
+~~~
 
-Then open the local address printed by Vite.
+### macOS or Linux
 
-### Production build
+~~~bash
+git clone https://github.com/Muhadib4/Realm-Roulette.git
+cd Realm-Roulette
+npm install
+npm run dev
+~~~
 
-```bash
-npm run build
-npm run start
-```
+Open the local address displayed in the terminal, usually <http://localhost:3000> or the port selected by Vite.
 
-## Scripts
+## Useful commands
 
-| Command | Description |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Start the local development server |
-| `npm run build` | Build the deployable Vinext worker |
-| `npm run start` | Start the production build |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Validate TypeScript without emitting files |
-| `npm test` | Build and run project checks |
-| `npm run game:create -- "New Realm"` | Scaffold a modular Realm directory |
-| `npm run db:generate` | Generate migrations if D1 persistence is introduced |
+| <code>npm run dev</code> | Start the development server |
+| <code>npm run build</code> | Create a production build |
+| <code>npm run start</code> | Start the production build |
+| <code>npm run typecheck</code> | Check TypeScript |
+| <code>npm run lint</code> | Run ESLint |
+| <code>npm test</code> | Build and run all tests |
+| <code>npm run game:create -- "New Realm"</code> | Scaffold a new Realm module |
 
-## Adding a new Realm
+## Project structure
 
-```bash
+~~~text
+Realm-Roulette/
+├── app/                         Routes, metadata, and global styles
+├── components/ui/               Shared accessible UI components
+├── docs/                        Architecture and system documentation
+├── public/                      Local public assets
+├── scripts/                     Build and Realm-generation helpers
+├── src/
+│   ├── components/              Menu, roulette, runtime, and screens
+│   ├── games/
+│   │   ├── expansion-games.tsx  Shared system for 15 expansion Realms
+│   │   ├── elden-ring/          Dedicated flagship module
+│   │   ├── nfs-heat/            Dedicated flagship module
+│   │   ├── dredge/              Dedicated flagship module
+│   │   ├── stardew-valley/      Dedicated flagship module
+│   │   ├── terraria/            Dedicated flagship module
+│   │   ├── registry.ts          All 20 Realm definitions
+│   │   └── types.ts             Shared game contracts
+│   ├── stores/                  Settings and saved progression
+│   ├── styles/                  Realm-specific styles
+│   └── systems/                 Audio, roulette, effects, and scoring
+└── tests/                       Project and architecture checks
+~~~
+
+## Architecture
+
+~~~text
+Menu and Play Mode
+        ↓
+Roulette or Direct Selection
+        ↓
+Shared Game Runtime
+        ↓
+Dedicated Game or Expansion Game
+        ↓
+Result, Rank, Statistics, and Local Save
+~~~
+
+The registry is the single source of truth for Realm metadata and playable components. Only one mini-game is mounted at a time.
+
+## Adding another Realm
+
+~~~bash
 npm run game:create -- "New Realm"
-```
+~~~
 
 Then:
 
-1. Complete the generated metadata.
-2. Implement a component using `MiniGameProps`.
-3. Add the module to `src/games/registry.ts`.
-4. Define its independent theme and audio configuration.
-5. Add architecture and gameplay checks.
-
-## Game lifecycle
-
-```text
-PLAY MODE → ROULETTE / CHOOSE → LOADING → INTRO → PLAYING ⇄ PAUSED → UNIQUE RESULT
-                                          ↑                              │
-                                          └────────── RETRY ─────────────┘
-```
-
-## Performance
-
-The current build keeps game state inside the active module, mounts only one mini-game at a time, uses a centralized registry, limits local history, synthesizes small audio cues instead of loading commercial audio files, and reduces nonessential motion when requested. Planned modules carry metadata only and do not load gameplay code.
-
-## Accessibility
-
-Implemented:
-
-- Keyboard and touch gameplay controls
-- Keyboard main-menu navigation
-- Persistent configurable volume
-- Reduced motion and flashing modes
-- High-contrast and large-UI modes
-- Text labels for important game cues
-
-Planned: fully configurable key bindings and broader screen-reader gameplay descriptions.
+1. Implement the generated game component.
+2. Add its metadata and component to <code>src/games/registry.ts</code>.
+3. Define controls, rank thresholds, intro, audio, and visual style.
+4. Add or update the relevant tests.
+5. Verify with <code>npm run typecheck</code>, <code>npm run lint</code>, and <code>npm test</code>.
 
 ## Roadmap
 
-- [x] Cinematic launcher and first-run boot sequence
-- [x] Play Mode Select, Choose Realm, Quick Play, Favorites, and Daily Realm
-- [x] Roulette 2.0 presentation stages and style options
-- [x] Audio Engine 2.0 buses, procedural Realm layers, variation, and focus/pause behavior
-- [x] Centralized game feedback, unique result styles, D–SSS ranks, and Realm mastery
-- [x] Major gameplay upgrades for the five active Realms
-- [x] Central Game Registry with 20 Realm concepts
-- [x] Fair roulette with favorites, exclusions, and repeat guard
-- [x] Shared pause, restart, results, and progression runtime
-- [x] Five playable Realms with distinct mechanics and themes
-- [x] Persistent settings, statistics, favorites, and personal bests
-- [x] Responsive keyboard and touch controls
-- [ ] Remaining fifteen playable Realms
+- [x] Twenty registered and playable Realms
+- [x] Five deeper dedicated game modules
+- [x] Fifteen playable expansion Realms
+- [x] Roulette, direct selection, Quick Play, Favorites, and Daily Realm
+- [x] Rank, mastery, statistics, settings, and local persistence
+- [ ] Give every expansion Realm a fully independent dedicated module
 - [ ] Configurable key bindings
 - [ ] Authenticated cross-device profiles
-- [ ] Server-side persistence and global achievements
+- [ ] Server-side progression and global achievements
 - [ ] Original licensed music and ambience packs
-
-## Design philosophy
-
-**Every Realm should feel different.** A new theme changes layout, motion, HUD, feedback, and atmosphere—not only its accent color.
-
-**Simple mechanics, strong feedback.** Each mini-game is understandable in seconds and focuses on responsive controls, readable cues, motion, and results.
-
-**Shared engine, independent games.** Common systems own lifecycle and persistence while every Realm keeps control over its mechanic and presentation.
 
 ## Disclaimer
 
-Realm Roulette is an independent personal and educational portfolio project. It is not affiliated with, endorsed by, sponsored by, or officially connected to the developers or publishers of the games referenced by its mini-game themes.
+Realm Roulette is an independent personal and educational portfolio project. It is not affiliated with, endorsed by, sponsored by, or officially connected to the developers or publishers of the referenced games.
 
-All trademarks, game names, and related intellectual property belong to their respective owners. The project does not intend to redistribute copyrighted game music, voice lines, sprites, models, textures, artwork, or other commercial assets. Included assets should be original, public domain, appropriately licensed, or clear placeholders.
-
-## Contributing
-
-Issues and suggestions are welcome. For substantial changes, open an issue first to discuss the proposed mechanic or system change. Please do not submit copyrighted commercial game assets.
+All trademarks and game names belong to their respective owners. The project does not redistribute commercial game music, voice lines, sprites, models, textures, artwork, or other copyrighted game assets.
 
 ## License
 
 No license has been selected yet. Copyright remains with the project author unless a license file is added later.
-
-## Acknowledgements
-
-Built with open-source web libraries and inspired by arcade systems, interactive game launchers, and game-interface design. Referenced game creators are acknowledged for inspiration only; they did not collaborate on or endorse this project.
 
 ---
 
 <div align="center">
 
 **Realm Roulette**  
-One spin. Twenty worlds. Endless runs.
-
-Built as a personal full-stack and interactive web-development project.
+Twenty playable worlds. One shared arcade.
 
 </div>
